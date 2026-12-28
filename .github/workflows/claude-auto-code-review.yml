@@ -1,10 +1,10 @@
 # https://github.com/anthropics/claude-code-action/blob/main/docs/solutions.md
 name: Claude Auto Code Review
 on:
-  pull_request:
-    types: [opened, ready_for_review, reopened]
-  issue_comment:
-    types: [created]
+  workflow_call:
+    secrets:
+      ANTHROPIC_API_KEY:
+        required: true
 
 jobs:
   review:
