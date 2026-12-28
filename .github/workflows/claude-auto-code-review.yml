@@ -68,13 +68,13 @@ jobs:
             {
               "env": {
                 "ANTHROPIC_BASE_URL": "https://api.kimi.com/coding/",
-                "ANTHROPIC_MODEL": "k3-256k",
-                "ANTHROPIC_DEFAULT_FABLE_MODEL": "k3-256k",
-                "ANTHROPIC_DEFAULT_OPUS_MODEL": "k3-256k",
-                "ANTHROPIC_DEFAULT_SONNET_MODEL": "k3-256k",
-                "ANTHROPIC_DEFAULT_HAIKU_MODEL": "k3-256k",
-                "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "262144",
-                "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "262144",
+                "ANTHROPIC_MODEL": "k3.1-pro[1m]",
+                "ANTHROPIC_DEFAULT_FABLE_MODEL": "k3.1-pro[1m]",
+                "ANTHROPIC_DEFAULT_OPUS_MODEL": "k3.1-pro[1m]",
+                "ANTHROPIC_DEFAULT_SONNET_MODEL": "k3.1-pro[1m]",
+                "ANTHROPIC_DEFAULT_HAIKU_MODEL": "k3.2-flash[1m]",
+                "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "512000",
+                "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "1048576",
                 "CLAUDE_CODE_EFFORT_LEVEL": "high"
               }
             }
