@@ -1,20 +1,47 @@
-name: release-please-action(maintain)
+name: Release Please
 on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+  workflow_call:
+    inputs:
+      release-type:
+        required: true
+        type: string
+      path:
+        type: string
+        description: Project directory relative to the repository root. Omit for root releases.
+      package-name:
+        type: string
+        description: Defaults to the project path. If both inputs are omitted, Release Please determines the package name.
+      monorepo-tags:
+        type: string
+        description: Set to "true" or "false" to override the default inferred from path.
+    secrets:
+      CI_TOKEN:
+        description: Optional token for triggering downstream workflows. Defaults to GITHUB_TOKEN.
+        required: false
 
 jobs:
   release-please:
     runs-on: self-hosted
     steps:
       - uses: GoogleCloudPlatform/release-please-action@v3
-        id: release
         with:
-          token: ${{ secrets.CI_TOKEN }}
-          path: maintain
-          package-name: maintain
-          monorepo-tags: true
-          release-type: maven
-          changelog-types: '[{"type": "types", "section":"Types", "hidden": false},{"type": "revert", "section":"Reverts", "hidden": false},{"type": "feat", "section": "Features", "hidden": false},{"type": "fix", "section": "Bug Fixes", "hidden": false},{"type": "improvement", "section": "Feature Improvements", "hidden": false},{"type": "docs", "section":"Docs", "hidden": false},{"type": "style", "section":"Styling", "hidden": false},{"type": "refactor", "section":"Code Refactoring", "hidden": false},{"type": "perf", "section":"Performance Improvements", "hidden": false},{"type": "test", "section":"Tests", "hidden": false},{"type": "build", "section":"Build System", "hidden": false},{"type": "ci", "section":"CI", "hidden":false}]' 
+          token: ${{ secrets.CI_TOKEN || github.token }}
+          release-type: ${{ inputs.release-type }}
+          path: ${{ inputs.path }}
+          package-name: ${{ inputs.package-name || inputs.path }}
+          monorepo-tags: ${{ inputs.monorepo-tags || inputs.path != '' }}
+          changelog-types: >-
+            [
+              {"type": "types", "section": "Types", "hidden": false},
+              {"type": "revert", "section": "Reverts", "hidden": false},
+              {"type": "feat", "section": "Features", "hidden": false},
+              {"type": "fix", "section": "Bug Fixes", "hidden": false},
+              {"type": "improvement", "section": "Feature Improvements", "hidden": false},
+              {"type": "docs", "section": "Docs", "hidden": false},
+              {"type": "style", "section": "Styling", "hidden": false},
+              {"type": "refactor", "section": "Code Refactoring", "hidden": false},
+              {"type": "perf", "section": "Performance Improvements", "hidden": false},
+              {"type": "test", "section": "Tests", "hidden": false},
+              {"type": "build", "section": "Build System", "hidden": false},
+              {"type": "ci", "section": "CI", "hidden": false}
+            ]
