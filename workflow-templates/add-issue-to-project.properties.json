@@ -1,0 +1,4 @@
+{
+  "name": "自动加入组织项目",
+  "description": "将新建的 Issue 和 PR 添加到 TranscodeGroup 项目 #20，需要配置 ADD_TO_PROJECT_PAT。"
+}

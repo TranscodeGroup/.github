@@ -1,6 +1,6 @@
-# Working on shared-workflows
+# Working on TranscodeGroup/.github
 
-This private repository contains reusable GitHub Actions workflows for TranscodeGroup. Keep [README.md](README.md) in Chinese and this file in English.
+This public repository contains TranscodeGroup's reusable workflows, workflow templates, and organization profile. Keep [README.md](README.md) in Chinese and this file in English.
 
 ## Scope and compatibility
 
@@ -9,6 +9,8 @@ This private repository contains reusable GitHub Actions workflows for Transcode
 - Keep the README limited to a linked list of workflows with a one-sentence description of each. Keep consumer repository edits separate unless the user requests them.
 
 ## Workflow behavior
+
+- Keep starter workflows in `workflow-templates/` with matching `.properties.json` files. These files are copied into consumer repositories. Keep the public organization introduction in `profile/README.md`.
 
 - [Claude review](.github/workflows/claude-auto-code-review.yml) handles PR events and PR comments. Keep eligibility checks at the job level so unrelated comments cannot cancel a running review. Test draft PRs, release branches, ordinary comments, and `/code-review` with and without custom instructions.
 - Treat PR content and comment text as untrusted. Pass event text through environment variables instead of interpolating it into shell scripts. Review changes to tool access and token permissions carefully on self-hosted runners.
@@ -21,6 +23,7 @@ Run these checks from the repository root with `actionlint` installed.
 
 ```sh
 actionlint .github/workflows/*.yml
+actionlint workflow-templates/*.yml
 git diff --check
 git diff --cached --check
 ```
